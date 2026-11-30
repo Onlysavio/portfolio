@@ -136,6 +136,18 @@ window.PROFILE = {
       ],
     },
     {
+      title: { en: "Hospital Finder Nigeria (in progress)", de: "Hospital Finder Nigeria (in Arbeit)" },
+      text: {
+        en: "A website that helps people find a hospital with the services and equipment they need before they travel. Each hospital is labelled confirmed or not yet confirmed by phone, doctor availability expires after 6 hours, and automated tests check the data.",
+        de: "Eine Website, mit der Menschen ein Krankenhaus mit den benötigten Leistungen und Geräten finden, bevor sie losfahren. Jedes Krankenhaus ist als telefonisch bestätigt oder noch nicht bestätigt gekennzeichnet, die Verfügbarkeit von Ärzten verfällt nach 6 Stunden, und automatische Tests prüfen die Daten.",
+      },
+      tech: ["JavaScript", "HTML", "CSS", "Node.js tests", "GitHub Actions"],
+      links: [
+        { label: { en: "Live site", de: "Live-Seite" }, href: "https://onlysavio.github.io/hospital-finder/", external: true },
+        { label: { en: "Source code", de: "Quellcode" }, href: "https://github.com/Onlysavio/hospital-finder", external: true },
+      ],
+    },
+    {
       title: { en: "Websites I built and sold", de: "Websites, die ich aufgebaut und verkauft habe" },
       text: {
         en: "I have been building websites since 2013. I managed the football blog Football Audit for over six years, customising a template and adding features, and sold it in 2023. I also owned and sold Arsenal Trends (2023) and Africa Today.",
