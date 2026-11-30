@@ -46,7 +46,7 @@
     ]);
 
     var personal = P.personal.map(function (row) { return [tr(row.label), tr(row.value)]; });
-    var skills = P.skills.map(function (g) { return [tr(g.group), g.items.map(tr).join(', ')]; });
+    var skills = P.skills.map(function (g) { return [tr(g.group), g.items.map(S.skillLabel).join(', ')]; });
     var languages = P.languages.map(function (l) { return [tr(l.name), tr(l.level)]; });
 
     var page = document.getElementById('cv');

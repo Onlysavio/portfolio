@@ -19,6 +19,7 @@
       personal: 'Personal details', objective: 'Objective', interests: 'Interests',
       print: 'Print / save as PDF', back: 'Back to portfolio',
       placeDate: 'Place, date', signature: 'Signature', cvTitle: 'CV',
+      level_beginner: 'Beginner', level_intermediate: 'Intermediate', level_advanced: 'Advanced',
     },
     de: {
       skip: 'Zum Inhalt springen', theme: 'Design', switchTo: 'EN',
@@ -31,6 +32,7 @@
       personal: 'Persönliche Daten', objective: 'Berufsziel', interests: 'Interessen',
       print: 'Drucken / als PDF speichern', back: 'Zurück zum Portfolio',
       placeDate: 'Ort, Datum', signature: 'Unterschrift', cvTitle: 'Lebenslauf',
+      level_beginner: 'Grundkenntnisse', level_intermediate: 'Gute Kenntnisse', level_advanced: 'Sehr gute Kenntnisse',
     },
   };
 
@@ -55,6 +57,14 @@
   /** UI string for the current language. */
   function t(key) {
     return UI[lang][key] || UI.en[key] || key;
+  }
+
+  /** Label for a skill: plain text, or "Name (level)" when the skill has a level. */
+  function skillLabel(item) {
+    if (item && typeof item === 'object' && 'level' in item) {
+      return tr(item.name) + ' (' + t('level_' + item.level) + ')';
+    }
+    return tr(item);
   }
 
   /** Create an element: h('a', { href: '#x', class: 'btn' }, ['text', node]). */
@@ -129,5 +139,5 @@
     renderAll();
   }
 
-  window.Site = { P: P, tr: tr, t: t, h: h, link: link, clear: clear, start: start };
+  window.Site = { P: P, tr: tr, t: t, skillLabel: skillLabel, h: h, link: link, clear: clear, start: start };
 })();

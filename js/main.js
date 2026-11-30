@@ -54,7 +54,7 @@
     var cards = P.skills.map(function (group) {
       return h('div', { class: 'card' }, [
         h('h3', {}, tr(group.group)),
-        h('ul', { class: 'chips' }, group.items.map(function (item) { return h('li', { class: 'chip' }, tr(item)); })),
+        h('ul', { class: 'chips' }, group.items.map(function (item) { return h('li', { class: 'chip' }, S.skillLabel(item)); })),
       ]);
     });
     cards.push(h('div', { class: 'card' }, [

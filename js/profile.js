@@ -44,14 +44,25 @@ window.PROFILE = {
     { label: { en: "Nationality", de: "Staatsangehörigkeit" }, value: { en: "Nigerian", de: "Nigerianisch" } },
   ],
 
+  // level: "beginner" | "intermediate" | "advanced". Be honest; you will be asked about it.
   skills: [
     {
       group: { en: "Web development", de: "Webentwicklung" },
-      items: ["HTML", "CSS", "JavaScript", { en: "Responsive design", de: "Responsive Design" }],
+      items: [
+        { name: "HTML", level: "beginner" },
+        { name: "CSS", level: "beginner" },
+        { name: "JavaScript", level: "beginner" },
+        { name: { en: "Responsive design", de: "Responsive Design" }, level: "beginner" },
+      ],
     },
     {
       group: { en: "Tools", de: "Werkzeuge" },
-      items: ["Git", "GitHub", "GitHub Pages", { en: "Automated testing (Node.js)", de: "Automatisierte Tests (Node.js)" }],
+      items: [
+        { name: "Git", level: "beginner" },
+        { name: "GitHub", level: "beginner" },
+        { name: "GitHub Pages", level: "beginner" },
+        { name: { en: "Automated testing (Node.js)", de: "Automatisierte Tests (Node.js)" }, level: "beginner" },
+      ],
     },
     {
       group: { en: "Other", de: "Weitere Kenntnisse" },
