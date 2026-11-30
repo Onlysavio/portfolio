@@ -61,7 +61,7 @@ window.PROFILE = {
         { name: "Git", level: "beginner" },
         { name: "GitHub", level: "beginner" },
         { name: "GitHub Pages", level: "beginner" },
-        { name: { en: "Automated testing (Node.js)", de: "Automatisierte Tests (Node.js)" }, level: "beginner" },
+        { name: { en: "Automated testing", de: "Automatisierte Tests" }, level: "beginner" },
       ],
     },
     {

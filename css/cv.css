@@ -31,17 +31,18 @@
 }
 
 @media print {
-  @page { size: A4; margin: 16mm; }
+  @page { size: A4; margin: 14mm; }
   :root, :root[data-theme="dark"] {
     --bg: #fff; --surface: #fff; --ink: #111; --muted: #444; --line: #bbb; --accent: #8a3208;
     color-scheme: light;
   }
-  body { background: #fff; font-size: 10.5pt; }
+  body { background: #fff; font-size: 10pt; line-height: 1.45; }
   .no-print { display: none !important; }
   .wrap { width: 100%; }
   .cv-page { border: 0; box-shadow: none; margin: 0; padding: 0; max-width: none; }
   .cv-block, .cv-row { break-inside: avoid; }
   .cv-block { padding-top: 0.6rem; }
   .cv-row { padding: 0.15rem 0; }
-  .cv-sign { margin-top: 1.5rem; break-inside: avoid; }
+  .cv-sign { margin-top: 1.25rem; break-inside: avoid; }
+  .cv-head h1 { font-size: 1.6rem; }
 }
