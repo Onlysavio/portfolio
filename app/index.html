@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loan &amp; Break-even Calculator</title>
+  <meta name="description" content="Calculate loan repayments and the break-even point of a product. Plain JavaScript with automated tests.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23b4440f%27/%3E%3Cpath d=%27M9 22V10h6a4 4 0 010 8H9%27 stroke=%27white%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="app.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">&larr; Back to <span>portfolio</span></a>
+      <div class="nav">
+        <div class="tools">
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">Theme</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1 class="app-title">Loan &amp; Break-even Calculator</h1>
+    <p class="muted lead-app">Two small business-maths tools. All calculations run in your browser, nothing is sent anywhere.</p>
+
+    <div class="tabs" role="tablist" aria-label="Calculator type">
+      <button role="tab" id="tab-loan" aria-controls="panel-loan" aria-selected="true" type="button">Loan</button>
+      <button role="tab" id="tab-be" aria-controls="panel-be" aria-selected="false" type="button" tabindex="-1">Break-even</button>
+      <div class="currency">
+        <label for="currency" class="visually-hidden">Currency</label>
+        <select id="currency">
+          <option value="EUR">EUR €</option>
+          <option value="USD">USD $</option>
+          <option value="NGN">NGN ₦</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- LOAN -->
+    <section id="panel-loan" role="tabpanel" aria-labelledby="tab-loan" class="panel">
+      <form id="loan-form" class="card" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="loan-amount">Loan amount</label>
+            <input id="loan-amount" type="number" inputmode="decimal" min="0" step="any" value="100000" required>
+          </div>
+          <div class="field">
+            <label for="loan-rate">Interest rate per year (%)</label>
+            <input id="loan-rate" type="number" inputmode="decimal" min="0" max="100" step="any" value="5" required>
+          </div>
+          <div class="field">
+            <label for="loan-years">Term (years)</label>
+            <input id="loan-years" type="number" inputmode="decimal" min="1" max="100" step="any" value="20" required>
+          </div>
+        </div>
+        <p class="error" id="loan-error" role="alert"></p>
+      </form>
+
+      <div id="loan-results" class="results" aria-live="polite"></div>
+      <figure id="loan-chart" class="chart" aria-label="Remaining loan balance over time"></figure>
+      <details class="card table-card">
+        <summary>Yearly repayment plan</summary>
+        <div class="table-scroll"><table id="loan-table"></table></div>
+      </details>
+    </section>
+
+    <!-- BREAK-EVEN -->
+    <section id="panel-be" role="tabpanel" aria-labelledby="tab-be" class="panel" hidden>
+      <form id="be-form" class="card" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="be-fixed">Fixed costs (rent, salaries, ...)</label>
+            <input id="be-fixed" type="number" inputmode="decimal" min="0" step="any" value="10000" required>
+          </div>
+          <div class="field">
+            <label for="be-price">Selling price per unit</label>
+            <input id="be-price" type="number" inputmode="decimal" min="0" step="any" value="50" required>
+          </div>
+          <div class="field">
+            <label for="be-variable">Variable cost per unit</label>
+            <input id="be-variable" type="number" inputmode="decimal" min="0" step="any" value="30" required>
+          </div>
+        </div>
+        <p class="error" id="be-error" role="alert"></p>
+      </form>
+
+      <div id="be-results" class="results" aria-live="polite"></div>
+      <figure id="be-chart" class="chart" aria-label="Revenue and total cost by units sold"></figure>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Part of my portfolio. The logic lives in <code>calc.js</code> and is covered by automated tests (<code>npm test</code>).</div>
+  </footer>
+
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

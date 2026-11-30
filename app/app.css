@@ -1,0 +1,44 @@
+.app-title { margin-top: 2rem; }
+.lead-app { max-width: 60ch; margin-bottom: 1.5rem; }
+
+.tabs { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
+.tabs [role="tab"] {
+  font: inherit; font-weight: 600; cursor: pointer;
+  padding: 0.6rem 1.2rem; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+}
+.tabs [role="tab"][aria-selected="true"] {
+  background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+}
+.currency { margin-left: auto; width: 8rem; }
+
+.panel { border: 0; padding: 0 0 3rem; }
+section + section.panel { border-top: 0; }
+.form-grid { display: grid; gap: 0 1.25rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+
+.results { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 1.25rem 0; }
+.stat {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 1rem 1.2rem;
+}
+.stat .label { font-size: 0.85rem; color: var(--muted); }
+.stat .value { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat.primary { border-color: var(--accent); background: var(--accent-soft); }
+
+.chart { margin: 0 0 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart .axis { stroke: var(--line); stroke-width: 1; }
+.chart text { fill: var(--muted); font-size: 11px; font-family: var(--font); }
+.chart .line-a { stroke: var(--accent); fill: none; stroke-width: 2.5; }
+.chart .line-b { stroke: var(--muted); fill: none; stroke-width: 2.5; stroke-dasharray: 6 4; }
+.chart .dot { fill: var(--accent); }
+.chart .legend { display: flex; gap: 1rem; font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; flex-wrap: wrap; }
+.chart .legend i { display: inline-block; width: 18px; height: 3px; margin-right: 6px; vertical-align: middle; background: var(--accent); }
+.chart .legend i.b { background: var(--muted); }
+
+.table-card summary { cursor: pointer; font-weight: 600; }
+.table-scroll { overflow-x: auto; margin-top: 1rem; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+th, td { text-align: right; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
